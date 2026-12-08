@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Loops.Client" Version="11.0.525" />
-        <PackageReference Include="Soenneker.Loops.OpenApiClient" Version="11.0.220" />
+        <PackageReference Include="Soenneker.Loops.OpenApiClient" Version="11.0.221" />
     </ItemGroup>
 </Project>
