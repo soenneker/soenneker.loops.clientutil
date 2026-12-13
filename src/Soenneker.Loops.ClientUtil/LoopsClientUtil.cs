@@ -17,17 +17,16 @@ namespace Soenneker.Loops.ClientUtil;
 public sealed class LoopsClientUtil : ILoopsClientUtil
 {
     private readonly AsyncSingleton<LoopsOpenApiClient> _client;
-    private readonly ILoopsHttpClient _httpClientUtil;
 
     public LoopsClientUtil(ILoopsHttpClient httpClientUtil)
     {
-        _httpClientUtil = httpClientUtil;
-        _client = new AsyncSingleton<LoopsOpenApiClient>(CreateClient);
+        _client = new AsyncSingleton<LoopsOpenApiClient>(httpClientUtil, CreateClient);
     }
 
-    private async ValueTask<LoopsOpenApiClient> CreateClient(CancellationToken token)
+    private static async ValueTask<LoopsOpenApiClient> CreateClient(object state, CancellationToken token)
     {
-        HttpClient httpClient = await _httpClientUtil.Get(token).NoSync();
+        var httpClientUtil = (ILoopsHttpClient)state;
+        HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
 
         var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
