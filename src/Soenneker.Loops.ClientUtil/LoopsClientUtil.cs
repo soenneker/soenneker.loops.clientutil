@@ -16,6 +16,7 @@ namespace Soenneker.Loops.ClientUtil;
 /// <inheritdoc cref="ILoopsClientUtil" />
 public sealed class LoopsClientUtil : ILoopsClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<LoopsOpenApiClient> _client;
 
     public LoopsClientUtil(ILoopsHttpClient httpClientUtil)
@@ -28,7 +29,7 @@ public sealed class LoopsClientUtil : ILoopsClientUtil
         var httpClientUtil = (ILoopsHttpClient)state;
         HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
 
-        var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+        var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
         return new LoopsOpenApiClient(requestAdapter);
     }
